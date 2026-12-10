@@ -1,0 +1,16 @@
+{
+  "name": "hermenegildofoofur.github.io",
+  "version": "1.0.0",
+  "description": "Portada de los proyectos públicos de Hermenegildo Foofur",
+  "main": "index.js",
+  "scripts": {
+    "css": "tailwindcss -i src/estilos.css -o assets/tailwind.css --minify"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}

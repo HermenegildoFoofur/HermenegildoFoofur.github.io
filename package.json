@@ -10,6 +10,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
+    "puppeteer-core": "^26.1.0",
     "tailwindcss": "^4.3.5"
   },
   "private": true

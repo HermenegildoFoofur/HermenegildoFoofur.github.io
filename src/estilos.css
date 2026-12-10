@@ -159,3 +159,6 @@ details.caja + details.caja { margin-top: 1.15rem; }
 
 .pila > * + * { margin-top: 0.6rem; }
 .pila-ancha > * + * { margin-top: 1rem; }
+
+  /* en rejilla el hueco lo pone gap: sin margen extra entre tarjetas */
+  .rejilla > .caja + .caja { margin-top: 0; }

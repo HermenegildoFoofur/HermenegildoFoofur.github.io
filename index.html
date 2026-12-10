@@ -26,7 +26,10 @@
     <p class="text-xs uppercase tracking-[0.18em] text-tenue">Hermenegildo Foofur</p>
     <h1 class="mt-2 text-3xl sm:text-4xl font-bold leading-tight">Proyectos pequeños,<br>hechos con cuidado</h1>
   </div>
-  <button id="tema" class="boton-suave shrink-0" title="Cambiar de tema" aria-label="Cambiar de tema">🌙</button>
+  <button id="tema" class="boton-suave shrink-0 p-2" title="Cambiar de tema" aria-label="Cambiar de tema">
+    <svg id="ico-luna" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg id="ico-sol" class="h-5 w-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 12H2M22 12h-2.2M5.4 5.4 7 7M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+  </button>
 </header>
 
 <main class="mx-auto w-full max-w-4xl px-5 pb-16">
@@ -45,7 +48,7 @@
     <li class="pastilla">GitHub Pages</li>
   </ul>
 
-  <section class="mt-8 grid gap-4 sm:grid-cols-2">
+  <section class="rejilla mt-8 grid gap-4 sm:grid-cols-2 items-stretch">
 
     <article class="caja flex flex-col">
       <div class="flex items-baseline justify-between gap-3">
@@ -81,7 +84,7 @@
     <article class="caja flex flex-col">
       <div class="flex items-baseline justify-between gap-3">
         <h2 class="text-lg font-semibold">RemoteMongo</h2>
-        <span class="pastilla">servidor</span>
+        <span class="pastilla">servidor · MIT</span>
       </div>
       <p class="mt-2 text-sm text-tenue leading-relaxed grow">
         El servidor donde viven esos datos: remoteStorage sobre MongoDB. Cada persona tiene su
@@ -89,8 +92,8 @@
         contenido. Se instala en tu máquina, no hay servicio público.
       </p>
       <div class="mt-4 flex flex-wrap gap-2">
-        <a class="boton-suave" href="https://github.com/HermenegildoFoofur/RemoteMongo">Código</a>
-        <span class="pastilla">MIT</span>
+        <a class="boton-principal" href="https://github.com/HermenegildoFoofur/RemoteMongo">Código</a>
+        <span class="text-xs text-tenue self-center">Se instala en tu servidor</span>
       </div>
     </article>
 
@@ -132,9 +135,12 @@
 <script>
   (function () {
     var b = document.getElementById('tema');
+    var luna = document.getElementById('ico-luna');
+    var sol = document.getElementById('ico-sol');
     function pinta() {
       var oscuro = document.documentElement.dataset.theme === 'dark';
-      b.textContent = oscuro ? '☀️' : '🌙';
+      luna.classList.toggle('hidden', oscuro);
+      sol.classList.toggle('hidden', !oscuro);
       b.title = oscuro ? 'Tema claro' : 'Tema oscuro';
     }
     b.addEventListener('click', function () {
